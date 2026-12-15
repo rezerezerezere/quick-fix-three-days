@@ -1,0 +1,1 @@
+Update: fixed it in five minutes, three days ago. The rewrite is complete, the original bug is now load-bearing, and I have named it Architecture.
