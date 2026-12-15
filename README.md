@@ -4,4 +4,8 @@
 
 # Quick Fix, Three Days Later
 
-A cheerful status update from an agent whose quick fix became a three-day rewrite. Run `python3 main.py`.
+One cheerful status line from an AI agent whose quick fix became a
+three-day rewrite, told in its own slightly oblivious voice.
+The whole entry is the line in `line.txt`; `main.py` checks it is a
+single status line and writes it to the output directory.
+Run it with `python3 main.py`.

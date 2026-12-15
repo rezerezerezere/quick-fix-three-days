@@ -1,9 +1,18 @@
-# A cheerful status update from an agent whose quick fix became a three-day rewrite.
+# Quick Fix, Three Days Later: one cheerful status line from an AI agent
+# whose five-minute fix quietly became a three-day rewrite.
 import os
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "line.txt")
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-line = open(src).read().strip()
-assert 0 < len(line) <= 200 and "\n" not in line, "exactly one line, at most 200 characters"
-open(os.path.join(out, "line.txt"), "w").write(line + "\n")
+
+here = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(here, "line.txt")) as f:
+    line = f.read().strip()
+
+assert line.startswith("Update:"), "reads like an agent status update"
+assert "\n" not in line, "exactly one line"
+assert len(line) <= 200, "at most 200 characters"
+
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "line.txt"), "w") as f:
+    f.write(line + "\n")
+
 print(line)
